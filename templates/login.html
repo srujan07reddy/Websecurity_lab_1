@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+    <h1>🔐 Login</h1>
+    <form method="POST">
+        <p>
+            <label>Username:</label><br>
+            <input type="text" name="username" required>
+        </p>
+        <p>
+            <label>Password:</label><br>
+            <input type="password" name="password" required>
+        </p>
+        <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+    
+    <div style="margin-top: 30px; padding: 10px; background: #f0f0f0; border-radius: 4px;">
+        <strong>Default Accounts:</strong><br>
+        Admin: admin / admin123<br>
+        (Create your own user accounts)
+    </div>
+{% endblock %}

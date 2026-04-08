@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+    <h1>🔧 Admin Panel</h1>
+    <div class="warning">
+        <strong>⚠️ Restricted Area:</strong> Authorized personnel only.
+    </div>
+    
+    <h2>👥 User Management</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>MFA Enabled</th>
+            <th>Created</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.is_mfa_enabled }}</td>
+            <td>{{ user.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h2>📋 Recent Security Logs (Last 50)</h2>
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>User</th>
+            <th>IP Address</th>
+            <th>Details</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.event_type }}</td>
+            <td>{{ log.username }}</td>
+            <td>{{ log.ip_address }}</td>
+            <td>{{ log.details }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

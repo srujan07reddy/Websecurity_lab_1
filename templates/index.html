@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+    <h1>🏦 SecureBank Lite</h1>
+    <p>Welcome to your cybersecurity learning platform!</p>
+    
+    <div class="warning">
+        <strong>⚠️ Educational Notice:</strong> This application contains intentional security vulnerabilities for learning purposes. Do not use in production.
+    </div>
+    
+    <h2>Features:</h2>
+    <ul>
+        <li>User Authentication (with vulnerabilities)</li>
+        <li>Role-Based Access Control</li>
+        <li>Security Logging</li>
+        <li>Admin Panel</li>
+    </ul>
+    
+    <p><a href="{{ url_for('register') }}"><button>Get Started - Register</button></a></p>
+{% endblock %}

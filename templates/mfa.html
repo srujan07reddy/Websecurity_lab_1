@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}MFA Verification{% endblock %}
+{% block content %}
+    <h1>🔐 MFA Verification</h1>
+    
+    <form method="POST">
+        <p>
+            <label>Enter OTP:</label><br>
+            <input type="text" name="otp" required>
+        </p>
+        <button type="submit">Verify</button>
+    </form>
+{% endblock %}
